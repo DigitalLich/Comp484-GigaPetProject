@@ -60,10 +60,11 @@ function updateAppearance() {
         size = 130;
     }
 
+    // .css(): apply background color and size to pet
     $("#pet").css({
-        "background-color": color,
-        "width": size + "px",
-        "height": size + "px"
+        "background-color": color,   // set color based on happiness
+        "width": size + "px",        // set width based on weight
+        "height": size + "px"        // set height based on weight
     });
 }
 
@@ -96,9 +97,10 @@ function setButtonsEnabled(enabled) {
 function createZzz() {
     const z = $("<div class='zzz'>Z</div>");
     const randomX = Math.random() * 40 - 20;
+    // .css(): floating "Z" effect
     z.css({
-        left: 50 + randomX + "%",
-        top: "0px"
+        left: 50 + randomX + "%",    // horizontal offset
+        top: "0px"                   // start at top of container
     });
     $("#zzz-container").append(z);
     setTimeout(() => z.remove(), 2000);
@@ -244,10 +246,16 @@ $(document).ready(function() {
         pet_info.food += 3;
         pet_info.stamina += 5;
         applyActionAndMaybeSleep();
-        $("#pet").css("transform", "scale(1.1)").delay(200).queue(function(next) {
-            $(this).css("transform", "scale(1)");
-            next();
-        });
+
+        // .css(): start a quick "bounce"
+        // .delay() + .queue(): wait 200ms, then run a queued step that scales back down
+        $("#pet")
+            .css("transform", "scale(1.1)")     // grow a bit
+            .delay(200)                          // pause 200ms
+            .queue(function(next) {              // queued step after delay
+                $(this).css("transform", "scale(1)"); // return to normal size
+                next();                           // continue the queue
+            });
     });
 
     // Feed
@@ -258,10 +266,16 @@ $(document).ready(function() {
         pet_info.food += 5;
         pet_info.stamina += 10;
         applyActionAndMaybeSleep();
-        $("#pet").css("transform", "scale(1.15)").delay(200).queue(function(next) {
-            $(this).css("transform", "scale(1)");
-            next();
-        });
+
+        // .css(): scale up a bit more
+        // .delay() + .queue(): revert back after 200ms
+        $("#pet")
+            .css("transform", "scale(1.15)")    // grow slightly more
+            .delay(200)                          // pause 200ms
+            .queue(function(next) {              // queued step after delay
+                $(this).css("transform", "scale(1)"); // back to normal size
+                next();                           // continue the queue
+            });
     });
 
     // Exercise
@@ -272,10 +286,16 @@ $(document).ready(function() {
         pet_info.food -= 10;
         pet_info.stamina -= 20;
         applyActionAndMaybeSleep();
-        $("#pet").css("transform", "scale(0.9)").delay(200).queue(function(next) {
-            $(this).css("transform", "scale(1)");
-            next();
-        });
+
+        // .css(): quick shrink
+        // .delay() + .queue(): revert after 200ms
+        $("#pet")
+            .css("transform", "scale(0.9)")     // shrink a bit
+            .delay(200)                          // pause 200ms
+            .queue(function(next) {              // queued step after delay
+                $(this).css("transform", "scale(1)"); // back to normal size
+                next();                           // continue the queue
+            });
     });
 
     // Play
@@ -286,9 +306,15 @@ $(document).ready(function() {
         pet_info.food -= 5;
         pet_info.stamina -= 10;
         applyActionAndMaybeSleep();
-        $("#pet").css("transform", "rotate(20deg)").delay(200).queue(function(next) {
-            $(this).css("transform", "rotate(0deg)");
-            next();
-        });
+
+        // .css(): rotate a bit
+        // .delay() + .queue(): rotate back after 200ms
+        $("#pet")
+            .css("transform", "rotate(20deg)")  // tilt to the side
+            .delay(200)                          // pause 200ms
+            .queue(function(next) {              // queued step after delay
+                $(this).css("transform", "rotate(0deg)"); // straighten back
+                next();                           // continue the queue
+            });
     });
 });
